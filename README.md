@@ -83,3 +83,11 @@ node tools/wavetest.mjs   # wave-slash range + projectile slicing
 node tools/shot.mjs       # renders PNG frames to tools/.render/
 node tools/gallery.mjs    # character sheet; node tools/zoom.mjs for pose study
 ```
+
+## Look
+
+![combat](docs/screenshot-combat.png)
+![blade storm](docs/screenshot-ultimate.png)
+![gore titan](docs/screenshot-boss.png)
+
+*(Frames captured from the real renderer via `tools/shot.mjs`.)*
