@@ -6,15 +6,15 @@ import {
   ShoeCategory,
   ColorwaySpec,
 } from './data/products';
-import { LuxuryShoe3DStage, CameraAnglePreset } from './components/LuxuryShoe3DStage';
+import { SketchfabShoe3DStage } from './components/SketchfabShoe3DStage';
 import { ProductTiltCard } from './components/ProductTiltCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { BespokeCartDrawer, CartItem } from './components/BespokeCartDrawer';
 import {
   ShoppingBag,
   Sparkles,
-  Rotate3d,
-  Layers,
+  ExternalLink,
+  Box,
   ShieldCheck,
   Compass,
   Gem,
@@ -35,9 +35,6 @@ const CATEGORIES: ShoeCategory[] = [
 export function App() {
   // Interactive 3D Hero / Bespoke Configurator State
   const [heroColorway, setHeroColorway] = useState<ColorwaySpec>(COLORWAY_PRESETS[0]);
-  const [heroExploded, setHeroExploded] = useState<boolean>(false);
-  const [heroCamera, setHeroCamera] = useState<CameraAnglePreset>('quarter');
-  const [activeHotspot, setActiveHotspot] = useState<'vamp' | 'chassis' | 'heel' | null>('chassis');
   const [bespokeSize, setBespokeSize] = useState<number>(42);
   const [bespokeMonogram, setBespokeMonogram] = useState<string>('');
   const [heroAddedToast, setHeroAddedToast] = useState<boolean>(false);
@@ -121,21 +118,6 @@ export function App() {
 
   const handleRemoveItem = (key: string) => {
     setCartItems((prev) => prev.filter((item) => item.key !== key));
-  };
-
-  const hotspotCopy = {
-    vamp: {
-      title: '01 // Single-Cut Tuscan Box-Calf Vamp',
-      desc: flagshipProduct.hotspotNotes.vamp,
-    },
-    chassis: {
-      title: '02 // Cantilevered 24K Gold Torsion Bridge',
-      desc: flagshipProduct.hotspotNotes.chassis,
-    },
-    heel: {
-      title: '03 // 3K Autoclave Carbon Heel Stabilizer',
-      desc: flagshipProduct.hotspotNotes.heel,
-    },
   };
 
   return (
@@ -230,26 +212,26 @@ export function App() {
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-champagne-400/10 border border-champagne-400/30 text-champagne-300 text-[11px] font-mono uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5 text-champagne-400" />
-              <span>Archivio 2026 • Flagship 3D Edition</span>
+              <span>Reebok Aztrek • Sketchfab 3D Model</span>
             </div>
 
             <h1 className="font-serif text-5xl sm:text-6xl xl:text-[68px] leading-[0.98] font-normal tracking-tight text-champagne-100">
-              Sculpted in{' '}
-              <span className="italic gold-gradient-text font-medium">24-Karat</span>{' '}
-              Poise.
+              A Classic{' '}
+              <span className="italic gold-gradient-text font-medium">Silhouette.</span>
             </h1>
 
             <p className="text-sm sm:text-base text-champagne-100/70 leading-relaxed max-w-xl">
-              Meet <strong className="text-champagne-200 font-medium">L’Aethelgard Sovereign</strong>.
-              Hand-lasted over 46 hours in our Milanese calzoleria, suspending full-grain Tuscan
-              box-calf above a cantilevered aerospace carbon and brushed 24K champagne-gold bridge.
+              Explore the Reebok Aztrek as an interactive 3D model by Sketchfab creator
+              <strong className="text-champagne-200 font-medium"> brothermechanic</strong>. The original
+              artist-hosted viewer is embedded below; discover the VIGANO Milanese collection and
+              bespoke commissions throughout the atelier.
             </p>
 
-            {/* Live Colorway Swatch Selector synced to the 3D Shoe! */}
+            {/* Bespoke Palette Selector for commission options */}
             <div className="pt-1">
               <div className="flex items-center justify-between text-xs mb-2.5">
                 <span className="font-mono uppercase tracking-[0.2em] text-champagne-300/75">
-                  Live 3D Patina:
+                  Commission Palette:
                 </span>
                 <span className="font-serif italic text-base text-champagne-300">
                   {heroColorway.name}
@@ -284,17 +266,14 @@ export function App() {
               <p className="mt-2 text-xs text-champagne-200/55">{heroColorway.subtitle}</p>
             </div>
 
-            {/* Active 3D Anatomy Callout Box */}
-            {activeHotspot && (
-              <div className="luxury-glass rounded-2xl p-4 border-l-2 border-l-champagne-400 transition-all">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-champagne-400">
-                  {hotspotCopy[activeHotspot].title}
-                </p>
-                <p className="mt-1 text-xs text-champagne-100/80 leading-relaxed">
-                  {hotspotCopy[activeHotspot].desc}
-                </p>
-              </div>
-            )}
+            <div className="luxury-glass rounded-2xl p-4 border-l-2 border-l-champagne-400">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-champagne-400">
+                Sketchfab Creator Model • Reebok Aztrek
+              </p>
+              <p className="mt-1 text-xs text-champagne-100/80 leading-relaxed">
+                Explore the original artist-hosted sneaker model in the 3D viewer. Drag to orbit and use its viewer controls to inspect the silhouette.
+              </p>
+            </div>
 
             {/* Primary CTAs */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -307,34 +286,35 @@ export function App() {
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => setHeroExploded((v) => !v)}
+              <a
+                href="https://sketchfab.com/3d-models/reebok-aztrek-2c18c63a25044e47b56044bd3db3931d"
+                target="_blank"
+                rel="noreferrer"
                 className="px-6 py-4 rounded-full luxury-glass text-champagne-200 hover:border-champagne-400 text-xs uppercase tracking-[0.2em] flex items-center gap-2 transition-all"
               >
-                <Layers className="w-4 h-4 text-champagne-400" />
-                <span>{heroExploded ? 'Assemble 3D Last' : 'Deconstruct 3D'}</span>
-              </button>
+                <ExternalLink className="w-4 h-4 text-champagne-400" />
+                <span>Original 3D Model</span>
+              </a>
             </div>
 
-            {/* Micro Telemetry Strip */}
+            {/* Reference Model Details */}
             <div className="pt-4 grid grid-cols-3 gap-4 border-t border-white/10">
               <div>
-                <span className="block font-serif text-2xl text-champagne-300">46 Hrs</span>
+                <span className="block font-serif text-2xl text-champagne-300">1M</span>
                 <span className="text-[11px] text-champagne-200/55 uppercase tracking-wider">
-                  Master Hand-Lasting
+                  Triangles
                 </span>
               </div>
               <div>
-                <span className="block font-serif text-2xl text-champagne-300">24K PVD</span>
+                <span className="block font-serif text-2xl text-champagne-300">3D</span>
                 <span className="text-[11px] text-champagne-200/55 uppercase tracking-wider">
-                  Torsion Arch Alloy
+                  Orbit Viewer
                 </span>
               </div>
               <div>
-                <span className="block font-serif text-2xl text-champagne-300">410 g</span>
+                <span className="block font-serif text-xl text-champagne-300">Artist</span>
                 <span className="text-[11px] text-champagne-200/55 uppercase tracking-wider">
-                  Carbon Featherweight
+                  brothermechanic
                 </span>
               </div>
             </div>
@@ -343,19 +323,10 @@ export function App() {
           {/* Right Interactive 3D WebGL Showroom Stage */}
           <div className="lg:col-span-7">
             <div className="relative h-[460px] sm:h-[540px] lg:h-[600px] rounded-3xl border border-champagne-400/20 bg-gradient-to-b from-[#111116] via-[#08080B] to-[#040406] shadow-[0_35px_100px_rgba(0,0,0,0.95)] overflow-hidden noise-overlay">
-              <LuxuryShoe3DStage
-                colorway={heroColorway}
-                exploded={heroExploded}
-                onToggleExploded={() => setHeroExploded((v) => !v)}
-                cameraPreset={heroCamera}
-                onChangeCameraPreset={setHeroCamera}
-                activeHotspot={activeHotspot}
-                onSelectHotspot={setActiveHotspot}
-              />
+              <SketchfabShoe3DStage />
             </div>
             <p className="mt-3 text-center font-mono text-[11px] text-champagne-200/45 tracking-widest uppercase">
-              Tip: Click pulsing gold pins to inspect anatomy • Drag to orbit 360° • Click "Explode
-              3D Layers"
+              Interactive Sketchfab viewer • Drag to orbit and inspect • Creator: brothermechanic
             </p>
           </div>
         </div>
@@ -442,11 +413,10 @@ export function App() {
                   </div>
                   <a
                     href="#atelier-3d"
-                    onClick={() => setHeroExploded(true)}
                     className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-champagne-300 hover:text-champagne-400"
                   >
-                    <Rotate3d className="w-4 h-4" />
-                    <span>View in 3D Stage Above</span>
+                    <Box className="w-4 h-4" />
+                    <span>View Reference Model Above</span>
                   </a>
                 </div>
 

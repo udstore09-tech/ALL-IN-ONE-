@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product } from '../data/products';
-import { LuxuryShoe3DStage, CameraAnglePreset } from './LuxuryShoe3DStage';
+import { SketchfabShoe3DStage } from './SketchfabShoe3DStage';
 import { X, Check, Rotate3d, Image as ImageIcon, Award, Sparkles, ShoppingBag } from 'lucide-react';
 
 interface ProductDetailModalProps {
@@ -16,8 +16,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 }) => {
   const [selectedSize, setSelectedSize] = useState<number>(42);
   const [viewMode, setViewMode] = useState<'studio' | '3d'>('studio');
-  const [exploded, setExploded] = useState(false);
-  const [cameraPreset, setCameraPreset] = useState<CameraAnglePreset>('quarter');
   const [monogram, setMonogram] = useState('');
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -71,7 +69,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               }`}
             >
               <Rotate3d className="w-3.5 h-3.5" />
-              <span>Interactive 3D Last</span>
+              <span>Sketchfab 3D Model</span>
             </button>
           </div>
 
@@ -112,16 +110,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           ) : (
             <div className="w-full h-[420px] lg:h-full pt-10">
-              <LuxuryShoe3DStage
-                colorway={product.defaultColorway}
-                exploded={exploded}
-                onToggleExploded={() => setExploded((v) => !v)}
-                cameraPreset={cameraPreset}
-                onChangeCameraPreset={setCameraPreset}
-                activeHotspot={null}
-                onSelectHotspot={() => {}}
-                compact
-              />
+              <SketchfabShoe3DStage compact />
             </div>
           )}
         </div>
